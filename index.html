@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee7">
+  <meta name="description" content="Boxmail是原生macOS邮件客户端，支持多账户收发、中文全文搜索、待办清单、邮件翻译和写作助手。">
+  <meta property="og:title" content="Boxmail 1.0.0 · macOS 邮件客户端">
+  <meta property="og:description" content="在Mac上收发多个邮箱，查找邮件和附件，把需要跟进的事收进待办清单。">
+  <meta property="og:type" content="website">
+  <title>Boxmail 1.0.0 · macOS 邮件客户端</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-v1.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon.png?v=1.0.0">
+  <link rel="preload" as="image" href="assets/inbox-full-v1.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=1.0.0">
+  <script src="script.js?v=1.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Boxmail",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 14 or later",
+    "softwareVersion": "1.0.0",
+    "description": "原生 macOS 邮件客户端，支持 IMAP/SMTP 多账户收发、中文搜索、待办清单及自带 API 密钥的翻译和写作。",
+    "downloadUrl": "https://github.com/lock-down/Boxmail/releases/download/v1.0.0/Boxmail-v1.0.0-macos-arm64-clean.zip"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <!-- Appica Icons 1.1.0, MIT. See assets/appica-icons.LICENSE.txt. -->
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="appica-archive" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 8a2 2 0 0 0 0-4H5a2 2 0 1 0 0 4m14 0H5m14 0v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8m5 4h4"/></symbol>
+    <symbol id="appica-arrow-right" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6 6m6-6-6-6"/></symbol>
+    <symbol id="appica-arrow-up-right" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 7 7 17M17 7H8m9 0v9"/></symbol>
+    <symbol id="appica-cloud" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6.657 18C4.085 18 2 15.993 2 13.517s2.085-4.482 4.657-4.482c.393-1.762 1.794-3.2 3.675-3.773 1.88-.572 3.956-.193 5.444 1 1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486s-1.551 3.487-3.465 3.487H6.657"/></symbol>
+    <symbol id="appica-command" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 9a2 2 0 1 1 2-2v10a2 2 0 1 1-2-2h10a2 2 0 1 1-2 2V7a2 2 0 1 1 2 2z"/></symbol>
+    <symbol id="appica-database" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6c0 .796.843 1.559 2.343 2.121S9.878 9 12 9s4.157-.316 5.657-.879S20 6.796 20 6M4 6c0-.796.843-1.559 2.343-2.121S9.878 3 12 3s4.157.316 5.657.879S20 5.204 20 6M4 6v6m16-6v6M4 12c0 .796.843 1.559 2.343 2.121S9.878 15 12 15s4.157-.316 5.657-.879S20 12.796 20 12M4 12v6c0 .796.843 1.559 2.343 2.121S9.878 21 12 21s4.157-.316 5.657-.879S20 18.796 20 18v-6"/></symbol>
+    <symbol id="appica-download" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5m0 0 5-5m-5 5V4"/></symbol>
+    <symbol id="appica-folder" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="appica-key" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 9h.01m1.545-5.157 3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.88 2.88 0 0 1-4.069 0l-.301-.301-6.558 6.558a2 2 0 0 1-1.239.578L5.172 21H4a1 1 0 0 1-.993-.883L3 20v-1.172a2 2 0 0 1 .467-1.284l.119-.13L4 17h2v-2h2v-2l2.144-2.144-.301-.301a2.88 2.88 0 0 1 0-4.069l2.643-2.643a2.877 2.877 0 0 1 4.069 0"/></symbol>
+    <symbol id="appica-mail" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7M3 7l9 6 9-6"/></symbol>
+    <symbol id="appica-menu-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="appica-paperclip" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="m15 7-6.5 6.5a2.121 2.121 0 0 0 3 3L18 10a4.243 4.243 0 0 0-6-6l-6.5 6.5a6.364 6.364 0 0 0 9 9L21 13"/></symbol>
+    <symbol id="appica-plus" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="appica-search" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="m21 21-6-6M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0"/></symbol>
+    <symbol id="appica-shield-bolt" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13.337 20.566q-.656.255-1.343.434a12.01 12.01 0 0 1-7.433-5.7A12 12 0 0 1 3.487 6a12.01 12.01 0 0 0 8.507-3A12.01 12.01 0 0 0 20.5 6c.607 2.065.647 4.254.117 6.34M18.999 16l-2.002 3H21l-2.001 3"/></symbol>
+    <symbol id="appica-sparkles" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2m0-12a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2M9 18a6 6 0 0 1 6-6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1 6 6"/></symbol>
+    <symbol id="appica-x" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </svg>
+
+  <header class="site-header" data-header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Boxmail 首页"><img src="assets/boxmail-logo-horizontal.svg" alt="" width="153" height="30"></a>
+      <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><svg class="icon menu-icon" aria-hidden="true"><use href="#appica-menu-2"/></svg><svg class="icon close-icon" aria-hidden="true"><use href="#appica-x"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="主要导航" data-nav>
+        <a href="#intelligence">待办清单</a>
+        <a href="#workflow">搜索与附件</a>
+        <a href="#conversation">翻译与写信</a>
+        <a href="#control">数据与隐私</a>
+        <a href="#download">下载</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-heading">
+        <div>
+          <h1 id="hero-title" class="phrase-heading">把<wbr>邮件，<span class="title-line">读成<em>下一步</em>。</span></h1>
+        </div>
+        <div class="hero-intro">
+          <p>Boxmail是原生macOS邮件客户端。把多个邮箱放在同一处，搜索邮件与附件，把该回复、该跟进的事收进待办清单。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download">下载 Mac 版</a>
+            <a class="text-link" href="#intelligence">查看待办清单</a>
+          </div>
+          <span class="system-requirements" lang="en">Apple Silicon · macOS&nbsp;14+</span>
+        </div>
+      </div>
+
+      <div class="container hero-product" data-preview>
+        <div class="product-meta">
+          <span>Boxmail实机预览</span>
+          <div class="preview-switch" role="group" aria-label="切换产品预览">
+            <button type="button" aria-pressed="true" aria-controls="hero-preview" data-preview-view="inbox">收件箱</button>
+            <button type="button" aria-pressed="false" aria-controls="hero-preview" data-preview-view="checklist">待办清单</button>
+          </div>
+        </div>
+        <div class="hero-stage" id="hero-preview">
+          <aside class="hero-annotation">
+            <div data-preview-content="inbox">
+              <h2>统一收件箱</h2>
+              <p>按发件人聚合，用标签筛选，打开来信即可继续回复、归档或加入清单。</p>
+            </div>
+            <div data-preview-content="checklist" hidden>
+              <h2>待办清单</h2>
+              <p>摘要和事项按来源归组，核对时可打开原信。</p>
+            </div>
+          </aside>
+          <figure class="app-frame">
+            <img src="assets/inbox-full-v1.webp" alt="Boxmail 1.0.0 收件箱，左侧是邮箱和清单，右侧阅读区展示邮件原文和附件" width="2668" height="1600" fetchpriority="high" data-preview-content="inbox">
+            <img src="assets/checklist-full-v1.webp" alt="Boxmail 1.0.0 待办清单，按来源邮件显示摘要与两项待办" width="2668" height="1600" data-preview-content="checklist" hidden>
+          </figure>
+        </div>
+        <p class="dimension-caption">截图取自1.0.0隔离演示环境。</p>
+      </div>
+    </section>
+
+    <section class="section intelligence section-dark" id="intelligence" aria-labelledby="intelligence-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 id="intelligence-title" data-reveal-item class="phrase-heading">该跟进的<wbr>事，<span>放进<wbr><em>待办清单</em>。</span></h2>
+          <p data-reveal-item>按来源邮件看摘要、待办和手工跟进。批量整理时可先核对邮件范围，试用标签后再应用。也可以按邮箱授权整理新信。</p>
+        </div>
+        <div class="context-diagram" data-reveal aria-label="已缓存邮件、新收邮件和手工跟进，按来源归入待办清单">
+          <svg class="diagram-lines" aria-hidden="true" data-diagram-lines><path pathLength="1" data-diagram-connectors/></svg>
+          <div class="diagram-sources" data-reveal-item>
+            <span class="diagram-label">事项来源</span>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-mail"/></svg><div><h3 class="phrase-heading">已缓存<wbr>邮件</h3><p>选信后预览整理范围</p></div></article>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-archive"/></svg><div><h3>新收邮件</h3><p>按邮箱开启自动整理</p></div></article>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-sparkles"/></svg><div><h3>手工跟进</h3><p>从邮件菜单加入清单</p></div></article>
+          </div>
+          <div class="context-core" data-reveal-item><strong>待办清单</strong><span>按来源邮件归组</span></div>
+          <div class="diagram-outputs" data-reveal-item>
+            <span class="diagram-label">查看与跟进</span>
+            <article><div><h3 class="phrase-heading">邮件<wbr>摘要</h3><p>回顾结论和进度</p></div></article>
+            <article><div><h3 class="phrase-heading">待办<wbr>事项</h3><p>勾选完成、延后或设置提醒</p></div></article>
+            <article><div><h3>原信入口</h3><p>打开原文核对</p></div></article>
+          </div>
+        </div>
+        <div class="annotated-figure" id="organizer" data-reveal>
+          <aside data-reveal-item>
+            <h3>整理助手</h3>
+            <p>使用现有标签、创建标签，或起草邮箱规则。核对适用范围和本机样例后再保存规则。</p>
+          </aside>
+          <figure class="app-frame detail-frame" data-reveal-item>
+            <figcaption><span><svg class="icon" aria-hidden="true"><use href="#appica-sparkles"/></svg>整理助手</span><span>指定邮箱和整理方式</span></figcaption>
+            <img src="assets/organizer-full-v1.webp" alt="整理助手面板，显示整理要求输入框、邮箱选择和现有标签、创建标签、起草规则三个入口" width="2668" height="1600" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 id="workflow-title" data-reveal-item class="phrase-heading">按线索<wbr>找邮件，<span>直接<wbr>打开原件。</span></h2>
+          <p data-reveal-item>全文搜索覆盖本机已缓存的邮件正文、附件名称和已提取的内容。也可以组合发件人、日期、文件夹和状态，把常用查询保存到侧栏。</p>
+        </div>
+        <div class="product-tour" data-tour data-reveal>
+          <div class="tour-tabs" role="tablist" aria-label="浏览 Boxmail 功能" aria-orientation="horizontal" data-reveal-item>
+            <button type="button" role="tab" id="tab-checklist" aria-selected="false" aria-controls="panel-checklist" tabindex="-1" data-tour-tab="checklist">
+              <svg class="icon" aria-hidden="true"><use href="#appica-mail"/></svg><span><strong>待办清单</strong><small>处理事项时，随时返回来源邮件</small></span>
+            </button>
+            <button type="button" role="tab" id="tab-search" aria-selected="true" aria-controls="panel-search" tabindex="0" data-tour-tab="search">
+              <svg class="icon" aria-hidden="true"><use href="#appica-search"/></svg><span><strong>组合搜索</strong><small>按关键词、发件人和日期缩小范围</small></span>
+            </button>
+            <button type="button" role="tab" id="tab-attachments" aria-selected="false" aria-controls="panel-attachments" tabindex="-1" data-tour-tab="attachments">
+              <svg class="icon" aria-hidden="true"><use href="#appica-paperclip"/></svg><span><strong>附件预览</strong><small>打开原件、下载或回到原信</small></span>
+            </button>
+          </div>
+          <div class="tour-panels" data-reveal-item>
+            <div class="tour-panel app-frame" role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" tabindex="0" data-tour-panel="checklist" hidden>
+              <div class="panel-meta"><span>待办清单</span><span>按原邮件归组</span></div>
+              <img src="assets/checklist-full-v1.webp" alt="按原邮件组织的待办清单，工具栏提供清单筛选和整理助手" width="2668" height="1600" loading="lazy">
+            </div>
+            <div class="tour-panel app-frame" role="tabpanel" id="panel-search" aria-labelledby="tab-search" tabindex="0" data-tour-panel="search">
+              <div class="panel-meta"><span>组合搜索</span><span>关键词、账户与日期条件</span></div>
+              <img src="assets/search-full-v1.webp" alt="搜索条件浮层，包含关键词、发件人、收件人、账户、文件夹和日期" width="2668" height="1600" loading="lazy">
+            </div>
+            <div class="tour-panel app-frame" role="tabpanel" id="panel-attachments" aria-labelledby="tab-attachments" tabindex="0" data-tour-panel="attachments" hidden>
+              <div class="panel-meta"><span>附件预览</span><span>保留原信入口</span></div>
+              <img src="assets/attachment-preview-full-v1.webp" alt="从来信打开的文本附件预览，右上角可打开原件、下载或返回原信" width="2668" height="1600" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conversation" id="conversation" aria-labelledby="conversation-title">
+      <div class="container">
+        <div class="conversation-heading" data-reveal>
+          <div data-reveal-item>
+            <h2 id="conversation-title" class="phrase-heading">读原信，<span>写自己的<wbr>回复。</span></h2>
+            <p>阅读区可以翻译来信并保留原排版。写信时打开「帮我写」，改写选区或正文，也可参考已缓存的同账户会话起草回复。</p>
+          </div>
+          <ol data-reveal-item>
+            <li><div><strong>核对来信</strong><p>切换原文和译文，查看同一会话里的邮件。</p></div></li>
+            <li><div><strong>起草回复</strong><p>选用写作风格和语言，或写下这次的要求。</p></div></li>
+            <li><div><strong>采用并编辑</strong><p>候选由你采用，发送前可继续编辑并核对收件人。</p></div></li>
+          </ol>
+        </div>
+        <div class="conversation-preview" id="translation" data-preview data-reveal>
+          <div class="product-meta" data-reveal-item>
+            <div class="preview-switch" role="group" aria-label="切换翻译与写作预览">
+              <button type="button" aria-pressed="true" aria-controls="conversation-preview" data-preview-view="translation">翻译</button>
+              <button type="button" aria-pressed="false" aria-controls="conversation-preview" data-preview-view="writing">帮我写</button>
+            </div>
+          </div>
+          <div class="annotated-figure" id="conversation-preview" data-reveal-item>
+            <aside data-preview-content="translation">
+              <h3>邮件翻译</h3>
+              <p>保留段落、加粗和列表。点击「显示原文」，随时切回原信。</p>
+            </aside>
+            <figure class="app-frame detail-frame" data-preview-content="translation">
+              <figcaption><span>邮件翻译</span><span>简体中文译文</span></figcaption>
+              <img src="assets/translation-full-v1.webp" alt="邮件阅读区正在显示一封英文来信的简体中文译文，保留原来的议程列表，并提供显示原文按钮" width="2668" height="1600" loading="lazy">
+            </figure>
+            <aside data-preview-content="writing" hidden>
+              <h3>帮我写</h3>
+              <p>在写信窗口预览候选，采用后可继续编辑。待发送邮件可在草稿箱改期或取消。</p>
+            </aside>
+            <figure class="app-frame detail-frame" data-preview-content="writing" hidden>
+              <figcaption><span>帮我写</span><span>写作要求与会话参考</span></figcaption>
+              <img src="assets/writing-full-v1.webp" alt="写信窗口的帮我写浮层，可填写写作要求、调整风格与语言并选择参考会话" width="2668" height="1600" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section control section-dark" id="control" aria-labelledby="control-title">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <h2 id="control-title" data-reveal-item class="phrase-heading">邮件<wbr>留在本机，<span>模型<wbr><em>由你<wbr>选择。</em></span></h2>
+          <p data-reveal-item>同步和发信连接你配置的邮箱服务器。启用翻译、写作或整理时，任务所需的内容会发给你选定的AI服务商。</p>
+        </div>
+        <div class="data-architecture" data-reveal>
+          <div class="local-boundary" data-reveal-item>
+            <div class="boundary-heading"><strong>本机数据</strong><code class="storage-path" lang="en" data-truncate>~/Library/Application Support/Boxmail/</code></div>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-database"/></svg><div><h3 class="phrase-heading">邮件<wbr>与<wbr>附件</h3><p>本机缓存、全文索引和AI结果</p></div></article>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-key"/></svg><div><h3 class="phrase-heading">凭证<wbr>与<wbr>配置</h3><p><code>.env</code>保存邮箱授权码和API密钥</p></div></article>
+            <article><svg class="icon" aria-hidden="true"><use href="#appica-folder"/></svg><div><h3 class="phrase-heading">备份<wbr>与<wbr>恢复</h3><p>完整ZIP备份与自定义数据目录</p></div></article>
+          </div>
+          <div class="data-flow" data-reveal-item>
+            <strong>AI任务</strong><span class="flow-line"><svg class="icon" aria-hidden="true"><use href="#appica-arrow-right"/></svg></span><span>提交任务所需内容</span>
+          </div>
+          <div class="provider-boundary" data-reveal-item>
+            <svg class="icon" aria-hidden="true"><use href="#appica-cloud"/></svg>
+            <strong>自选模型服务</strong><span lang="en">OpenAI Responses<br>Chat Completions<br>Anthropic Messages</span>
+            <small>使用自己的API密钥</small>
+          </div>
+        </div>
+        <aside class="data-note" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#appica-shield-bolt"/></svg>
+          <p>本机邮件缓存、凭证文件、完整备份和配置导出均未加密。</p>
+          <a href="https://github.com/lock-down/Boxmail/blob/v1.0.0/docs/USER_GUIDE.md#数据保存与迁移" target="_blank" rel="noopener">数据说明<svg class="icon" aria-hidden="true"><use href="#appica-arrow-up-right"/></svg></a>
+        </aside>
+        <div class="annotated-figure" id="byok" data-reveal>
+          <aside data-reveal-item>
+            <h3>自备密钥</h3>
+            <p>在「设置」的 AI 页面打开「模型连接」，选择「添加服务」，填写接口地址、协议和密钥。</p>
+          </aside>
+          <figure class="app-frame detail-frame" data-reveal-item>
+            <figcaption><span><svg class="icon" aria-hidden="true"><use href="#appica-key"/></svg>自定义模型 API</span><span>设置 · AI · 模型连接</span></figcaption>
+            <img src="assets/byok-full-v1.webp" alt="自定义模型 API 表单，显示服务标识、显示名称、接口地址、接口协议和未填写的服务密钥" width="2668" height="1600" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="container" data-reveal>
+        <div class="download-grid">
+          <div data-reveal-item>
+            <h2 id="download-title">下载 <span lang="en">Boxmail 1.0.0</span></h2>
+            <p>适用于Apple Silicon，声明最低系统为macOS&nbsp;14。安装包内含本机服务、Node.js和使用指南。</p>
+            <div class="download-actions">
+              <a class="button button-primary" href="https://github.com/lock-down/Boxmail/releases/download/v1.0.0/Boxmail-v1.0.0-macos-arm64-clean.zip">下载安装包<svg class="icon" aria-hidden="true"><use href="#appica-download"/></svg></a>
+              <a class="button button-outline" href="https://github.com/lock-down/Boxmail/releases/tag/v1.0.0" target="_blank" rel="noopener">安装与更新说明</a>
+            </div>
+            <p class="download-requirements">构建号&nbsp;<span class="build-number">52</span> · <a href="https://github.com/lock-down/Boxmail/releases/download/v1.0.0/Boxmail-v1.0.0-macos-arm64-clean.zip.sha256">SHA-256校验文件</a></p>
+          </div>
+          <div class="download-icon-wrap" data-reveal-item><img src="assets/boxmail-icon.webp" alt="Boxmail 应用图标" width="280" height="280" loading="lazy"></div>
+        </div>
+        <div class="release-note"><strong>首次打开</strong><p>目前安装包采用临时签名，尚未公证。确认来自GitHub发布页后，可按「系统设置 > 隐私与安全性」中的系统提示操作。</p></div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-heading" data-reveal>
+          <h2 id="faq-title">常见问题</h2>
+          <a class="text-link" href="https://github.com/lock-down/Boxmail/blob/v1.0.0/docs/USER_GUIDE.md" target="_blank" rel="noopener">打开使用指南<svg class="icon" aria-hidden="true"><use href="#appica-arrow-up-right"/></svg></a>
+        </div>
+        <div class="faq-list" data-reveal>
+          <article class="faq-item" data-reveal-item>
+            <h3><button type="button" aria-expanded="true" aria-controls="faq-answer-1" id="faq-button-1"><span class="phrase-heading faq-question">支持<wbr>哪些<wbr>邮箱<wbr>和<wbr>AI服务？</span><svg class="icon" aria-hidden="true"><use href="#appica-plus"/></svg></button></h3>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-button-1"><div><p>邮箱通过通用IMAP/SMTP接入。你可以填写自己的API密钥，使用兼容OpenAI Responses、Chat Completions或Anthropic Messages的服务。</p></div></div>
+          </article>
+          <article class="faq-item" data-reveal-item>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-button-2"><span class="phrase-heading faq-question">AI会<wbr>直接<wbr>发邮件<wbr>吗？</span><svg class="icon" aria-hidden="true"><use href="#appica-plus"/></svg></button></h3>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-button-2" aria-hidden="true"><div><p>写作助手把候选内容放在预览里。你可以采用并继续编辑，发送时仍需核对并确认。</p></div></div>
+          </article>
+          <article class="faq-item" data-reveal-item>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-3" id="faq-button-3"><span class="phrase-heading faq-question">哪些<wbr>Mac<wbr>可以<wbr>安装？</span><svg class="icon" aria-hidden="true"><use href="#appica-plus"/></svg></button></h3>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-button-3" aria-hidden="true"><div><p>1.0.0安装包面向Apple Silicon。声明最低系统为macOS&nbsp;14，发布包在macOS&nbsp;27.2.1的Apple Silicon设备上验证。</p></div></div>
+          </article>
+          <article class="faq-item" data-reveal-item>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-4" id="faq-button-4"><span class="phrase-heading faq-question">升级后<wbr>怎样<wbr>保留<wbr>数据？</span><svg class="icon" aria-hidden="true"><use href="#appica-plus"/></svg></button></h3>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-button-4" aria-hidden="true"><div><p>先完全退出Boxmail，再替换应用。使用原数据目录时，1.0.0会读取已有邮件、草稿和设置。迁移到另一台Mac时，可在「设置 > 高级」分别导出配置和完整备份。</p></div></div>
+          </article>
+          <article class="faq-item" data-reveal-item>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-5" id="faq-button-5"><span class="phrase-heading faq-question">本机数据<wbr>怎样<wbr>保存？</span><svg class="icon" aria-hidden="true"><use href="#appica-plus"/></svg></button></h3>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-button-5" aria-hidden="true"><div><p>邮件和附件缓存在本机，邮箱授权码和API密钥保存在数据目录的<code>.env</code>文件中。调用云端模型时，API密钥用于认证，任务所需内容交给所选服务商。</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand" href="#top" aria-label="Boxmail 首页"><img src="assets/boxmail-logo-horizontal.svg" alt="" width="153" height="30"></a>
+      <nav aria-label="页脚导航">
+        <a href="https://github.com/lock-down/Boxmail" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/lock-down/Boxmail/releases/tag/v1.0.0" target="_blank" rel="noopener">1.0.0发布页</a>
+        <a href="https://github.com/lock-down/Boxmail/blob/v1.0.0/docs/USER_GUIDE.md" target="_blank" rel="noopener">使用指南</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom"><span lang="en">Boxmail 1.0.0</span><a href="#top">回到顶部<svg class="icon" aria-hidden="true"><use href="#appica-arrow-up-right"/></svg></a></div>
+  </footer>
+</body>
+</html>
