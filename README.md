@@ -4,7 +4,7 @@
 
 Boxmail 是 macOS 邮件客户端。它用 IMAP 和 SMTP 收发邮件，在本机保存邮件与索引。要使用 AI 功能，可以接入自己的 API 密钥，支持 OpenAI Responses、Chat Completions 和 Anthropic Messages。
 
-**Boxmail 1.0.0（构建号 52）**可从 GitHub 下载，安装包适用于 Apple Silicon。[下载 1.0.0](https://github.com/lock-down/Boxmail/releases/tag/v1.0.0) · [安装说明](docs/RELEASE_NOTES.md) · [更新日志](CHANGELOG.md)
+Boxmail 1.0.0（构建号 52）可从 GitHub 下载，安装包适用于 Apple Silicon。[下载 1.0.0](https://github.com/lock-down/Boxmail/releases/tag/v1.0.0) · [安装说明](docs/RELEASE_NOTES.md) · [更新日志](CHANGELOG.md)
 
 ## 功能
 
